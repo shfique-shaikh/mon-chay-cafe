@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#173d2c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>MON CHAY CAFE</title>
+<style>
+:root{--g:#173d2c;--g2:#28583f;--cream:#f7f6ef;--line:#e4e7df;--ink:#202720;--muted:#758078;--gold:#d2aa5b}
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:var(--ink);font:15px Arial, sans-serif}
+header{background:var(--g);color:white;padding:15px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
+.brand{display:flex;align-items:center;gap:11px}.seal{width:43px;height:43px;border:1.5px solid #f5e8c8;border-radius:50%;display:grid;place-items:center;font-size:21px;color:#f5e8c8}.brand h1{font-size:19px;letter-spacing:1.5px;margin:0}.brand small{font-size:10px;color:#e7d9b4;letter-spacing:1px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:11px 12px;background:white;position:sticky;top:73px;z-index:4;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:1px solid #d9e1d9;background:#f5f8f4;color:var(--g);border-radius:20px;padding:9px 13px;font-weight:700}
+nav button.active{background:var(--g);color:white;border-color:var(--g)}
+main{max-width:760px;margin:0 auto;padding:13px 12px 100px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 12px}.section-title h2{font-size:19px;margin:0}.count{color:var(--muted);font-size:12px}
+.search{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:0 0 12px;background:white;font-size:15px}
+.menu-list{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.menu-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 12px;border:0;border-bottom:1px solid #edf0e9;background:white;text-align:left;color:var(--ink);min-height:61px}
+.menu-row:last-child{border-bottom:0}.menu-row:active{background:#edf4ed}
+.item-info{min-width:0}.item-name{font-weight:700;display:block}.item-note{font-size:12px;color:var(--muted);display:block;margin-top:4px}
+.item-price{font-weight:700;color:var(--g);white-space:nowrap}.add{background:var(--g);color:white;border-radius:8px;padding:7px 11px;font-weight:bold;margin-left:5px}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:14px}.panel h2{font-size:18px;margin:0 0 12px}
+.cart-row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #edf0e9}.cart-row:last-child{border:0}.qty{display:flex;gap:8px;align-items:center;margin-top:6px}.qty button{border:0;background:#e8efe8;color:var(--g);border-radius:7px;padding:4px 10px;font-size:17px}
+.sumline{display:flex;justify-content:space-between;padding:7px 0}.grand{font-size:22px;font-weight:800;border-top:1px dashed #aaa;margin-top:5px;padding-top:12px}
+button{font:inherit;cursor:pointer}.action{border:0;border-radius:9px;background:var(--g);color:white;padding:11px 13px;font-weight:700}.action.gold{background:var(--gold);color:#211b10}.action.light{background:#e9efe9;color:var(--g)}.action:disabled{opacity:.45}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font-size:12px;color:var(--muted)}input,select{padding:10px;border:1px solid #d9ded7;border-radius:8px;font:inherit;width:100%;background:white}
+#paid{display:none;background:#edf6ee;color:#205b32;padding:10px;border-radius:8px;margin-top:10px;font-size:13px}
+#editor{display:none}.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.editor-list button{margin:4px 3px 4px 0}
+.report-action{border:0;border-radius:7px;padding:6px 8px;font-size:12px;font-weight:700;margin:5px 4px 0 0}.report-action.cancel{background:#fbe9e7;color:#8a2920}.report-action.refund{background:#e8efe8;color:#173d2c}.status-tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:10px;background:#edf2ed;color:#28583f}.status-tag.cancelled{background:#fbe9e7;color:#8a2920}.status-tag.refunded{background:#fff3dc;color:#775315}\n.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:6}
+.bottom-nav button{background:none;border:0;color:var(--g);font-size:12px;font-weight:700}.bottom-nav span{display:block;font-size:19px;margin-bottom:2px}
+#receipt{display:none}
+@media print{body{background:#fff}header,nav,main,.bottom-nav{display:none!important}#receipt{display:block!important;width:72mm;margin:0 auto;color:#000;font:12px monospace}.logo{text-align:center;border-bottom:1px dashed #000;padding:6px 0 9px}.logo strong{font-family:serif;font-size:25px}.logo small{display:block;font-size:9px;margin-top:3px}.rline{display:flex;justify-content:space-between;gap:7px;margin:5px 0}.rtotal{border-top:1px dashed #000;padding-top:8px;font-weight:bold}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="seal">মন</div><div><h1>MON CHAY CAFE</h1><small>RESTAURANT MANAGEMENT</small></div></div></header>
+
+<nav id="tabs">
+ <button class="active" data-cat="All Menu" onclick="showCategory('All Menu')">All Menu</button>
+ <button data-cat="Beverages" onclick="showCategory('Beverages')">Beverages</button>
+ <button data-cat="Momos & Snacks" onclick="showCategory('Momos & Snacks')">Momos & Snacks</button>
+ <button data-cat="Cold Drinks" onclick="showCategory('Cold Drinks')">Cold Drinks</button>
+ <button onclick="goReports()">Daily Report</button>
+</nav>
+
+<main>
+ <section id="menuPage">
+  <div class="section-title"><h2 id="heading">All Menu</h2><span class="count" id="count"></span></div>
+  <input class="search" id="search" placeholder="Search menu..." oninput="renderMenu()">
+  <div class="menu-list" id="menuList"></div>
+ </section>
+
+ <section class="panel" id="orderPanel">
+  <h2>Current Order</h2>
+  <div class="field"><label>Order Type</label><select id="orderType"><option>Dine In</option><option>Takeaway</option><option>Delivery</option></select></div>
+  <div id="cart"><p style="color:#758078">Select items from the menu above.</p></div>
+  <div class="sumline"><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
+  <div class="sumline grand"><span>Total</span><span id="total">₹0.00</span></div>
+  <div class="field"><label>Payment Method</label><select id="payment"><option>Cash</option><option>UPI</option><option>Card</option></select></div>
+  <div class="actions"><button class="action gold" id="payBtn" onclick="pay()" disabled>Complete Payment</button><button class="action light" onclick="clearOrder()">Clear Order</button></div>
+  <div id="paid">Payment completed. You can now print the bill.</div>
+  <div class="field"><label>Customer WhatsApp Number (India: 10-digit mobile number)</label><input id="customerPhone" type="tel" inputmode="numeric" placeholder="Enter customer WhatsApp number"></div>
+  <div class="actions"><button class="action" id="printBtn" onclick="printBill()" disabled>Print Bill</button><button class="action" id="whatsappBtn" onclick="sendWhatsAppBill()" disabled style="background:#16834a">Send Bill on WhatsApp</button></div>
+ </section>
+
+ <section class="panel" id="reports">
+  <h2>Business Report</h2>
+  <div class="editor-grid">
+   <div class="field"><label>Report Period</label><select id="reportPeriod" onchange="renderReports()"><option value="day">Daily</option><option value="week">Weekly</option><option value="month">Monthly</option></select></div>
+   <div class="field"><label>Choose Date</label><input id="reportDate" type="date" onchange="renderReports()"></div>
+  </div>
+  <div class="sumline"><span>Total orders</span><strong id="dailyOrders">0</strong></div>
+  <div class="sumline"><span>Cancelled orders</span><strong id="cancelledOrders">0</strong></div>
+  <div class="sumline"><span>Total sales</span><strong id="dailySales">₹0.00</strong></div>
+  <div class="sumline"><span>Total refunds</span><strong id="totalRefunds">₹0.00</strong></div>
+  <div class="sumline grand"><span>Net collection</span><strong id="dailyCollection">₹0.00</strong></div>
+  <h3 style="font-size:15px;margin:14px 0 6px">Collection by payment method</h3>
+  <div class="sumline"><span>Cash</span><strong id="cashCollection">₹0.00</strong></div>
+  <div class="sumline"><span>UPI</span><strong id="upiCollection">₹0.00</strong></div>
+  <div class="sumline"><span>Card</span><strong id="cardCollection">₹0.00</strong></div>
+  <h3 style="font-size:15px;margin:14px 0 6px">Items sold (quantity)</h3>
+  <div id="dailyItems"><p style="color:#758078">No sales in this period.</p></div>
+  <h3 style="font-size:15px;margin:14px 0 6px">Order history and actions</h3>
+  <div id="orderHistory"><p style="color:#758078">No saved orders yet.</p></div>
+  <div class="actions"><button class="action gold" onclick="closeToday()">Close Day & Prepare PDF</button><button class="action light" onclick="downloadDayPDF(document.getElementById('reportDate').value||todayKey())">Download Selected Date PDF Again</button><button class="action light" onclick="exportData()">Download Data Backup</button></div>
+  <div id="closingStatus" style="margin-top:10px;font-size:13px"></div>
+  <h3 style="font-size:15px;margin:14px 0 6px">Pending Daily Closing Reports</h3>
+  <p style="font-size:12px;color:#758078">যে দিনের PDF এখনও ডাউনলোড করোনি, সেগুলো এখানে থাকবে। পরে যেকোনো দিন ডাউনলোড করতে পারবে।</p>
+  <div id="pendingClosings"></div>
+  <p style="font-size:11px;color:#758078">Orders and reports are saved in this browser on this device. Download a backup regularly so you can restore your records if the device or browser data is lost.</p>
+ </section>
+
+ <section class="panel" id="editor">
+  <h2>Menu Editor</h2>
+  <p style="color:#758078;font-size:13px">Add new menu items or edit existing items. All sections stay on this one screen.</p>
+  <div class="editor-grid">
+   <input id="itemName" placeholder="Item name">
+   <input id="itemPrice" type="number" min="0" placeholder="Price (₹)">
+   <select id="itemCategory"><option>Beverages</option><option>Momos & Snacks</option><option>Cold Drinks</option></select>
+   <input id="itemNote" placeholder="Size / details (optional)">
+  </div>
+  <div class="actions"><button class="action" onclick="saveItem()">Save Menu Item</button><button class="action light" onclick="clearEditor()">Clear</button></div>
+  <div class="editor-list" id="editorList" style="margin-top:12px"></div>
+ </section>
+</main>
+
+<div id="receipt"><div class="logo"><strong>মন চায় ক্যাফে</strong><small>MON CHAY CAFE</small></div><div id="receiptMeta"></div><div id="receiptItems"></div><div class="rline rtotal"><span>TOTAL</span><span id="receiptTotal"></span></div><div class="rline"><span>Payment</span><span id="receiptPayment"></span></div><p style="text-align:center">যোগাযোগ নম্বর: 8668828128<br>ধন্যবাদ। আবার আসবেন!</p></div>
+
+<div class="bottom-nav">
+ <button onclick="goMenu()"><span>☷</span>Menu</button>
+ <button onclick="goOrder()"><span>🧾</span>Order</button>
+ <button onclick="goEditor()"><span>✎</span>Edit Menu</button>
+</div>
+
+<script>
+const initial=[
+{name:"Tea",price:6,category:"Beverages",note:"Small"},
+{name:"Tea",price:10,category:"Beverages",note:"Large"},
+{name:"Coffee",price:20,category:"Beverages",note:"Small"},
+{name:"Coffee",price:30,category:"Beverages",note:"Large"},
+{name:"Black Coffee",price:15,category:"Beverages",note:""},
+{name:"Green Tea with Lemon & Honey",price:15,category:"Beverages",note:""},
+{name:"Chicken Popcorn",price:55,category:"Momos & Snacks",note:""},
+{name:"Chicken Momo",price:60,category:"Momos & Snacks",note:"6 pcs"},
+{name:"Veg Momo",price:60,category:"Momos & Snacks",note:"7 pcs"},
+{name:"Gondhoraj Momo",price:80,category:"Momos & Snacks",note:"6 pcs"},
+{name:"French Fries",price:30,category:"Momos & Snacks",note:"Small · 100 g"},
+{name:"French Fries",price:55,category:"Momos & Snacks",note:"Big · 200 g"},
+{name:"Fish Finger",price:50,category:"Momos & Snacks",note:"2 pcs"},
+{name:"Chicken Finger",price:40,category:"Momos & Snacks",note:"2 pcs"},
+{name:"Extra Chicken Soup",price:30,category:"Momos & Snacks",note:"1 bowl"},
+{name:"Dragon Chicken",price:100,category:"Momos & Snacks",note:"10 pcs / 1 plate"},
+{name:"Cold Drinks",price:0,category:"Cold Drinks",note:"Enter selling price in editor"}
+].map((x,i)=>({...x,id:i+1}));
+let menu=JSON.parse(localStorage.getItem("mon_chay_cafe_menu")||"null")||initial;
+let cart=[],category="All Menu",paid=false,editId=null;
+let orders=JSON.parse(localStorage.getItem("mon_chay_cafe_orders")||"[]");
+function saveOrders(){localStorage.setItem("mon_chay_cafe_orders",JSON.stringify(orders))}
+function todayKey(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function periodOrders(){
+ const chosen=document.getElementById("reportDate").value||todayKey();
+ const p=document.getElementById("reportPeriod").value;
+ const anchor=new Date(chosen+"T12:00:00");
+ let from,to;
+ if(p==="month"){from=new Date(anchor.getFullYear(),anchor.getMonth(),1);to=new Date(anchor.getFullYear(),anchor.getMonth()+1,1)}
+ else if(p==="week"){const day=(anchor.getDay()+6)%7;from=new Date(anchor);from.setDate(anchor.getDate()-day);from.setHours(0,0,0,0);to=new Date(from);to.setDate(from.getDate()+7)}
+ else {from=new Date(anchor.getFullYear(),anchor.getMonth(),anchor.getDate());to=new Date(from);to.setDate(from.getDate()+1)}
+ return orders.filter(o=>{const d=new Date(o.createdAt||((o.day||chosen)+"T12:00:00"));return d>=from&&d<to});
+}
+function orderStatus(o){return o.status||"paid"}
+function refundValue(o){return Number(o.refunded||0)}
+function renderReports(){
+ const selected=periodOrders();
+ const active=selected.filter(o=>orderStatus(o)!=="cancelled");
+ const cancelled=selected.filter(o=>orderStatus(o)==="cancelled");
+ const sales=active.reduce((a,o)=>a+Number(o.total||0),0);
+ const refunds=active.reduce((a,o)=>a+refundValue(o),0);
+ const collection=Math.max(0,active.reduce((a,o)=>a+(o.status==="paid"||!o.status?Number(o.total||0):0),0)-refunds);
+ const methodTotal=m=>Math.max(0,active.filter(o=>o.payment===m&&(o.status==="paid"||!o.status)).reduce((a,o)=>a+Number(o.total||0),0)-active.filter(o=>o.payment===m).reduce((a,o)=>a+refundValue(o),0));
+ document.getElementById("dailyOrders").textContent=selected.length;
+ document.getElementById("cancelledOrders").textContent=cancelled.length+" · "+fmt(cancelled.reduce((a,o)=>a+Number(o.total||0),0));
+ document.getElementById("dailySales").textContent=fmt(sales);
+ document.getElementById("totalRefunds").textContent=fmt(refunds);
+ document.getElementById("dailyCollection").textContent=fmt(collection);
+ document.getElementById("cashCollection").textContent=fmt(methodTotal("Cash"));
+ document.getElementById("upiCollection").textContent=fmt(methodTotal("UPI"));
+ document.getElementById("cardCollection").textContent=fmt(methodTotal("Card"));
+ const quantities={};
+ active.forEach(o=>o.items.forEach(i=>{const k=i.name+(i.note?" · "+i.note:"");quantities[k]=(quantities[k]||0)+Number(i.qty||0)}));
+ const entries=Object.entries(quantities);
+ document.getElementById("dailyItems").innerHTML=entries.length?entries.map(([name,q])=>`<div class="sumline"><span>${esc(name)}</span><strong>${q} sold</strong></div>`).join(""):'<p style="color:#758078">No sales in this period.</p>';
+ document.getElementById("orderHistory").innerHTML=selected.length?selected.slice().reverse().map(o=>{
+  const st=orderStatus(o),ref=refundValue(o),statusText=st==="cancelled"?"Cancelled":ref>=Number(o.total||0)&&ref>0?"Refunded":ref>0?"Partially refunded":"Paid";
+  return `<div style="padding:10px 0;border-bottom:1px solid #edf0e9"><b>Order #${esc(o.number)}</b> · ${esc(o.date||"")}<br><small>${o.items.map(i=>esc(i.name)+" × "+i.qty).join(", ")}</small><br><b>${fmt(o.total)}</b> · ${esc(o.payment||"")} · ${esc(o.type||"")} <span class="status-tag ${st==="cancelled"?"cancelled":ref>0?"refunded":""}">${statusText}</span>${ref>0?`<br><small>Refunded: ${fmt(ref)}</small>`:""}<br>${st!=="cancelled"?`<button class="report-action cancel" onclick="cancelSavedOrder('${String(o.number).replace(/'/g,"")}')">Cancel order</button><button class="report-action refund" onclick="recordRefund('${String(o.number).replace(/'/g,"")}')">Record refund</button>`:""}</div>`;
+ }).join(""):'<p style="color:#758078">No saved orders in this period.</p>';
+}
+function cancelSavedOrder(number){
+ const o=orders.find(x=>String(x.number)===String(number));if(!o||orderStatus(o)==="cancelled")return;
+ if(!confirm("Cancel this order? It will be removed from sales and collection totals."))return;
+ o.status="cancelled";o.cancelledAt=new Date().toISOString();saveOrders();renderReports();
+}
+function recordRefund(number){
+ const o=orders.find(x=>String(x.number)===String(number));if(!o||orderStatus(o)==="cancelled")return;
+ const remaining=Math.max(0,Number(o.total||0)-refundValue(o));
+ if(remaining<=0){alert("This order has already been fully refunded.");return}
+ const raw=prompt("Enter refund amount in rupees. Remaining refundable amount: "+remaining.toFixed(2),remaining.toFixed(2));
+ if(raw===null)return;const amount=Number(raw);
+ if(!Number.isFinite(amount)||amount<=0||amount>remaining){alert("Enter an amount greater than 0 and no more than "+remaining.toFixed(2)+".");return}
+ o.refunded=refundValue(o)+amount;o.refunds=o.refunds||[];o.refunds.push({amount,at:new Date().toISOString()});saveOrders();renderReports();
+}
+function goReports(){document.getElementById("reports").scrollIntoView({behavior:"smooth"});renderReports()}
+// Daily closing records are stored locally on this device. A report remains available until downloaded.
+let closingRecords=JSON.parse(localStorage.getItem("mon_chay_cafe_closings")||"{}");
+function saveClosings(){localStorage.setItem("mon_chay_cafe_closings",JSON.stringify(closingRecords))}
+function dayOrders(day){return orders.filter(o=>(o.day||dateKey(new Date(o.createdAt)))===day)}
+function daySummary(day){
+ const list=dayOrders(day), active=list.filter(o=>orderStatus(o)!=="cancelled"), cancelled=list.filter(o=>orderStatus(o)==="cancelled");
+ const sales=active.reduce((a,o)=>a+Number(o.total||0),0), refunds=active.reduce((a,o)=>a+refundValue(o),0);
+ const collection=Math.max(0,active.reduce((a,o)=>a+Number(o.total||0),0)-refunds);
+ const byMethod=m=>Math.max(0,active.filter(o=>o.payment===m).reduce((a,o)=>a+Number(o.total||0),0)-active.filter(o=>o.payment===m).reduce((a,o)=>a+refundValue(o),0));
+ const qty={};active.forEach(o=>(o.items||[]).forEach(i=>{qty[i.name]=(qty[i.name]||0)+Number(i.qty||0)}));
+ return {list,active,cancelled,sales,refunds,collection,cash:byMethod("Cash"),upi:byMethod("UPI"),card:byMethod("Card"),qty};
+}
+function renderClosings(){
+ const today=todayKey(), days=[...new Set(orders.map(o=>o.day||dateKey(new Date(o.createdAt))))].filter(d=>d<today&&!closingRecords[d]?.downloaded).sort();
+ const el=document.getElementById("pendingClosings");if(!el)return;
+ el.innerHTML=days.length?days.map(d=>`<div class="sumline"><span>${d} <small style="color:#9a6b16">· Pending PDF</small></span><button class="report-action" onclick="downloadDayPDF('${d}')">Create / Save PDF</button><button class="report-action" onclick="markClosingSaved('${d}')">Mark saved</button></div>`).join(""):'<p style="font-size:12px;color:#758078">No pending reports.</p>';
+ const st=document.getElementById("closingStatus");if(st)st.textContent=closingRecords[today]?.closed?"আজকের দিন Close করা হয়েছে। PDF আবার ডাউনলোড করতে পারবে।":"আজকের দিন এখনও Open আছে। দোকান বন্ধের সময় Close Day চাপবে।";
+}
+function closeToday(){const d=todayKey();if(!dayOrders(d).length&&!confirm("আজ কোনো paid order নেই। তবুও দিনটি close করবে?"))return;closingRecords[d]={...(closingRecords[d]||{}),closed:true,closedAt:new Date().toISOString(),downloaded:false};saveClosings();renderClosings();downloadDayPDF(d)}
+function markClosingSaved(day){closingRecords[day]={...(closingRecords[day]||{}),closed:true,downloaded:true,markedSavedAt:new Date().toISOString()};saveClosings();renderClosings();alert("এই দিনের PDF-টি Saved হিসেবে চিহ্নিত হয়েছে। পরে History থেকে আবার তৈরি করা যাবে।")}
+function pdfSafe(value){
+ return String(value??"").replace(/₹/g,"Rs. ").replace(/[×]/g,"x").replace(/[–—]/g,"-").replace(/[^\x20-\x7E]/g,"?");
+}
+function pdfEscape(value){return pdfSafe(value).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)")}
+function makePDF(lines){
+ const pageLines=[];let page=[];
+ lines.forEach(line=>{
+  const text=pdfSafe(line);const chunks=text.match(/.{1,88}(?:\s|$)|.{1,88}/g)||[""];
+  chunks.forEach(chunk=>{if(page.length>=48){pageLines.push(page);page=[]}page.push(chunk.trim())});
+ });
+ if(page.length||!pageLines.length)pageLines.push(page);
+ const objects=[];const pageIds=[],contentIds=[];let next=4;
+ pageLines.forEach(()=>{pageIds.push(next++);contentIds.push(next++)});
+ objects[1]='<< /Type /Catalog /Pages 2 0 R >>';
+ objects[2]=`<< /Type /Pages /Kids [${pageIds.map(id=>id+' 0 R').join(' ')}] /Count ${pageIds.length} >>`;
+ objects[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
+ pageLines.forEach((pg,i)=>{
+  const stream=['BT','/F1 10 Tf','48 794 Td','14 TL',...pg.flatMap((line,j)=>[...(j?['T*']:[]),`(${pdfEscape(line)}) Tj`]),'ET'].join('\n');
+  objects[pageIds[i]]=`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents ${contentIds[i]} 0 R >>`;
+  objects[contentIds[i]]=`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`;
+ });
+ let out='%PDF-1.4\n',offsets=[0];
+ for(let i=1;i<objects.length;i++){offsets[i]=out.length;out+=`${i} 0 obj\n${objects[i]}\nendobj\n`}
+ const xref=out.length;out+=`xref\n0 ${objects.length}\n0000000000 65535 f \n`;
+ for(let i=1;i<objects.length;i++)out+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+ out+=`trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+ return new Blob([out],{type:'application/pdf'});
+}
+function downloadDayPDF(day){
+ const r=daySummary(day),lines=[
+  'MON CHAY CAFE','DAILY CLOSING REPORT','Date: '+day,'',
+  'BUSINESS SUMMARY','Total Orders: '+r.list.length,'Cancelled Orders: '+r.cancelled.length,
+  'Total Sales: '+fmt(r.sales),'Total Refunds: '+fmt(r.refunds),'Net Collection: '+fmt(r.collection),
+  'Cash Collection: '+fmt(r.cash),'UPI Collection: '+fmt(r.upi),'Card Collection: '+fmt(r.card),'',
+  'ITEMS SOLD','Item | Quantity',...Object.entries(r.qty).map(([n,q])=>pdfSafe(n)+' | '+q),
+  ...(Object.keys(r.qty).length?[]:['No items sold']),'','ORDER DETAILS'
+ ];
+ r.list.forEach(o=>{
+  lines.push('Order #'+o.number+' | '+(o.date||'')+' | '+(orderStatus(o)==='cancelled'?'CANCELLED':'Paid'));
+  (o.items||[]).forEach(i=>lines.push('  '+i.name+' x '+i.qty));
+  lines.push('  Payment: '+(o.payment||'')+' | Amount: '+fmt(o.total)+' | Refund: '+fmt(refundValue(o)),'');
+ });
+ lines.push('Thank you for visiting MON CHAY CAFE.');
+ const blob=makePDF(lines),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='MON_CHAY_CAFE_DAILY_REPORT_'+day+'.pdf';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),5000);
+ closingRecords[day]={...(closingRecords[day]||{}),closed:true,downloaded:false,lastPreparedAt:new Date().toISOString()};saveClosings();renderClosings();
+}
+function exportData(){const data={cafe:"MON CHAY CAFE",exportedAt:new Date().toISOString(),menu,orders};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="MON_CHAY_CAFE_BACKUP.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+const fmt=n=>"₹"+Number(n).toFixed(2);
+function save(){localStorage.setItem("mon_chay_cafe_menu",JSON.stringify(menu))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showCategory(c){category=c;document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.cat===c));document.getElementById("heading").textContent=c;renderMenu()}
+function renderMenu(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let rows=menu.filter(x=>(category==="All Menu"||x.category===category)&&(`${x.name} ${x.note}`.toLowerCase().includes(q)));
+ document.getElementById("count").textContent=rows.length+" items";
+ document.getElementById("menuList").innerHTML=rows.map(x=>`<button class="menu-row" onclick="add(${x.id})"><span class="item-info"><span class="item-name">${esc(x.name)}</span><span class="item-note">${esc(x.note||x.category)}</span></span><span class="item-price">${x.price?fmt(x.price):"Set price"} <span class="add">+</span></span></button>`).join("")||'<div style="padding:18px;color:#758078">No items found in this section.</div>';
+ renderEditor();
+}
+function add(id){let x=menu.find(i=>i.id===id);if(!x.price){alert("Please set this item's price in Edit Menu first.");return}let line=cart.find(i=>i.id===id);if(line)line.qty++;else cart.push({...x,qty:1});paid=false;renderCart()}
+function renderCart(){
+ document.getElementById("cart").innerHTML=cart.length?cart.map(x=>`<div class="cart-row"><div><b>${esc(x.name)}</b><div class="item-note">${esc(x.note)}</div><div class="qty"><button onclick="qty(${x.id},-1)">−</button>${x.qty}<button onclick="qty(${x.id},1)">+</button></div></div><b>${fmt(x.price*x.qty)}</b></div>`).join(""):'<p style="color:#758078">Select items from the menu above.</p>';
+ let total=cart.reduce((s,x)=>s+x.price*x.qty,0);document.getElementById("subtotal").textContent=fmt(total);document.getElementById("total").textContent=fmt(total);
+ document.getElementById("payBtn").disabled=!cart.length||paid;document.getElementById("printBtn").disabled=!paid;document.getElementById("whatsappBtn").disabled=!paid;document.getElementById("paid").style.display=paid?"block":"none";
+}
+function qty(id,d){let x=cart.find(i=>i.id===id);if(!x)return;x.qty+=d;if(x.qty<1)cart=cart.filter(i=>i.id!==id);paid=false;renderCart()}
+function clearOrder(){cart=[];paid=false;renderCart()}
+function pay(){
+ if(!cart.length||paid)return;
+ paid=true;
+ let total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const orderNumber=String(Date.now()).slice(-6);
+ const snapshot=cart.map(x=>({id:x.id,name:x.name,note:x.note||"",price:x.price,qty:x.qty}));
+ const now=new Date();
+ const order={number:orderNumber,createdAt:now.toISOString(),day:todayKey(),date:now.toLocaleString("en-IN"),type:document.getElementById("orderType").value,payment:document.getElementById("payment").value,total,items:snapshot,status:"paid",refunded:0};
+ orders.push(order);saveOrders();
+ document.getElementById("receiptMeta").innerHTML=`<div class="rline"><span>Date</span><span>${esc(order.date)}</span></div><div class="rline"><span>Order</span><span>${esc(order.type)}</span></div>`;
+ document.getElementById("receiptItems").innerHTML=snapshot.map(x=>`<div class="rline"><span>${esc(x.name)} × ${x.qty}</span><span>${fmt(x.price*x.qty)}</span></div>`).join("");
+ document.getElementById("receiptTotal").textContent=fmt(total);document.getElementById("receiptPayment").textContent=order.payment;
+ window.currentPaidOrder=order;renderCart();renderReports();
+}
+function printBill(){if(paid)window.print()}
+function sendWhatsAppBill(){
+ if(!paid || !cart.length){alert("Please complete payment first.");return}
+ const raw=document.getElementById("customerPhone").value.replace(/\D/g,"");
+ let phone="";
+ if(raw.length===10) phone="91"+raw;
+ else if(raw.length===12 && raw.startsWith("91")) phone=raw;
+ else if(raw.length===11 && raw.startsWith("0")) phone="91"+raw.slice(1);
+ else {alert("Enter a valid 10-digit Indian mobile number.");return}
+ const order=window.currentPaidOrder;
+ if(!order){alert("Paid order details not found. Please complete payment again.");return}
+ const total=order.total;
+ const lines=[
+  "MON CHAY CAFE",
+  "মন চায় ক্যাফে",
+  "Date: "+order.date,
+  "Order No.: "+order.number,
+  "Order: "+order.type,
+  "",
+  ...order.items.map(item=>item.name+" x "+item.qty+" = "+fmt(item.price*item.qty)),
+  "",
+  "TOTAL: "+fmt(total),
+  "Payment: "+order.payment,
+  "",
+  "যোগাযোগ নম্বর: 8668828128",
+  "ধন্যবাদ। আবার আসবেন!"
+ ];
+ const message=lines.join(String.fromCharCode(10));
+ const url="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
+ window.location.href=url;
+}
+function goMenu(){document.getElementById("menuPage").scrollIntoView({behavior:"smooth"})}
+function goOrder(){document.getElementById("orderPanel").scrollIntoView({behavior:"smooth"})}
+function goEditor(){document.getElementById("editor").style.display="block";document.getElementById("editor").scrollIntoView({behavior:"smooth"});renderEditor()}
+function renderEditor(){let el=document.getElementById("editorList");if(!el)return;el.innerHTML=menu.map(x=>`<div style="display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #eee;padding:8px 0"><span style="font-size:13px">${esc(x.name)} · ${x.price?fmt(x.price):"Price not set"}<br><small style="color:#758078">${esc(x.category)} ${esc(x.note)}</small></span><span><button class="action light" style="padding:6px 8px" onclick="edit(${x.id})">Edit</button> <button class="action" style="padding:6px 9px;background:#a33" onclick="removeItem(${x.id})">×</button></span></div>`).join("")}
+function edit(id){let x=menu.find(i=>i.id===id);editId=id;document.getElementById("itemName").value=x.name;document.getElementById("itemPrice").value=x.price;document.getElementById("itemCategory").value=x.category;document.getElementById("itemNote").value=x.note||"";document.getElementById("editor").style.display="block";document.getElementById("editor").scrollIntoView({behavior:"smooth"})}
+function saveItem(){let name=document.getElementById("itemName").value.trim(),price=document.getElementById("itemPrice").value,cat=document.getElementById("itemCategory").value,note=document.getElementById("itemNote").value.trim();if(!name||price===""||Number(price)<0){alert("Please enter an item name and price.");return}if(editId){Object.assign(menu.find(x=>x.id===editId),{name,price:Number(price),category:cat,note})}else menu.push({id:Math.max(0,...menu.map(x=>x.id))+1,name,price:Number(price),category:cat,note});save();clearEditor();renderMenu()}
+function clearEditor(){editId=null;["itemName","itemPrice","itemNote"].forEach(id=>document.getElementById(id).value="")}
+function removeItem(id){if(confirm("Delete this menu item?")){menu=menu.filter(x=>x.id!==id);save();renderMenu()}}
+document.getElementById("reportDate").value=todayKey();renderMenu();renderCart();renderReports();renderClosings();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
